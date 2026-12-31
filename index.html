@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027! Tap to Open Your Animated Card</title>
+  <meta name="description" content="A colorful animated New Year 2027 digital greeting card filled with fireworks, glowing wishes, and celebration. Tap to open your surprise!" />
+
+  <!-- Open Graph / WhatsApp Link Preview Meta Tags -->
+  <!-- Note: After hosting on HTTPS (Netlify, Vercel, GitHub Pages, etc.), update og:url & og:image to your full https:// URL for guaranteed WhatsApp preview cards. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="✨ Happy New Year 2027! Tap to Open Your Surprise ✨" />
+  <meta property="og:description" content="Someone sent you a colorful animated New Year 2027 greeting card with fireworks & glowing wishes. Tap to unlock it!" />
+  <meta property="og:image" content="./whatsapp-cta.jpg" />
+  <meta property="og:image:secure_url" content="./whatsapp-cta.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="Happy New Year 2027 — Tap to Open Card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="✨ Happy New Year 2027! Tap to Open Your Surprise ✨" />
+  <meta name="twitter:description" content="Tap to reveal your colorful animated 2027 greeting card with fireworks and music." />
+  <meta name="twitter:image" content="./whatsapp-cta.jpg" />
+  <meta name="theme-color" content="#0d0a2b" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-1: #06061b;
+      --bg-2: #140b38;
+      --bg-3: #1b1047;
+      --bg-4: #072038;
+      --accent-1: #ffd452;
+      --accent-2: #ff4fa3;
+      --accent-3: #2ee6ff;
+      --accent-4: #7cff6b;
+      --glow-1: rgba(255, 79, 163, 0.34);
+      --glow-2: rgba(46, 230, 255, 0.28);
+      --glow-3: rgba(255, 212, 82, 0.26);
+      --card-bg: rgba(18, 15, 48, 0.62);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8f7ff;
+      --text-muted: rgba(235, 232, 255, 0.78);
+      --wa-green: #25d366;
+      --wa-dark: #128c7e;
+      --wa-bubble: #005c4b;
+      --wa-bg: #0b141a;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-glow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 80px rgba(255, 79, 163, 0.16);
+    }
+
+    body[data-theme="neon"] {
+      --bg-1: #070316;
+      --bg-2: #24073f;
+      --bg-3: #09244f;
+      --bg-4: #1b0536;
+      --accent-1: #ff45d9;
+      --accent-2: #00f5ff;
+      --accent-3: #ffe600;
+      --accent-4: #8a5cff;
+      --glow-1: rgba(0, 245, 255, 0.35);
+      --glow-2: rgba(255, 69, 217, 0.35);
+      --glow-3: rgba(255, 230, 0, 0.22);
+    }
+
+    body[data-theme="gold"] {
+      --bg-1: #0d0905;
+      --bg-2: #271a07;
+      --bg-3: #1b1121;
+      --bg-4: #2d160a;
+      --accent-1: #ffe28a;
+      --accent-2: #ffb347;
+      --accent-3: #ff6b6b;
+      --accent-4: #fff4c8;
+      --glow-1: rgba(255, 196, 77, 0.36);
+      --glow-2: rgba(255, 118, 92, 0.26);
+      --glow-3: rgba(255, 235, 170, 0.25);
+    }
+
+    body[data-theme="aurora"] {
+      --bg-1: #03101a;
+      --bg-2: #07293c;
+      --bg-3: #10353f;
+      --bg-4: #1b1647;
+      --accent-1: #4dffbe;
+      --accent-2: #3ddcff;
+      --accent-3: #c77dff;
+      --accent-4: #ffe66d;
+      --glow-1: rgba(77, 255, 190, 0.32);
+      --glow-2: rgba(199, 125, 255, 0.30);
+      --glow-3: rgba(61, 220, 255, 0.26);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 18%, var(--glow-1), transparent 44%),
+        radial-gradient(circle at 84% 22%, var(--glow-2), transparent 46%),
+        radial-gradient(circle at 50% 88%, var(--glow-3), transparent 48%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 38%, var(--bg-3) 72%, var(--bg-4) 100%);
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 76px 16px 96px;
+    }
+
+    /* Ambient animated aurora orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      background: var(--accent-2);
+      top: -80px; left: -90px;
+    }
+    .orb-2 {
+      width: 320px; height: 320px;
+      background: var(--accent-3);
+      bottom: -80px; right: -80px;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 260px; height: 260px;
+      background: var(--accent-1);
+      top: 40%; left: 60%;
+      opacity: 0.22;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -28px) scale(1.12); }
+      100% { transform: translate(-25px, 24px) scale(0.95); }
+    }
+
+    /* Fireworks & Confetti Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Top Control Bar */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 10, 32, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #fff;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent-1);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.65; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(12, 10, 32, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .icon-btn.wa-top {
+      background: linear-gradient(135deg, #25d366, #14a85a);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.34);
+    }
+    .icon-btn.wa-top:hover {
+      background: linear-gradient(135deg, #2fe373, #17b963);
+    }
+
+    /* Main Stage Container */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Shared Glass Card Shell */
+    .glass-card {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-xl);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      border-radius: inherit;
+      background: linear-gradient(
+        135deg,
+        var(--accent-1),
+        var(--accent-2),
+        var(--accent-3),
+        var(--accent-4),
+        var(--accent-1)
+      );
+      background-size: 300% 300%;
+      animation: borderShimmer 8s linear infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    @keyframes borderShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* STAGE 1: Sealed Surprise Trigger */
+    #intro-view {
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #intro-view.hidden {
+      display: none;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 18px;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: 148px;
+      height: 120px;
+      margin: 6px auto 22px;
+      cursor: pointer;
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .envelope-glow {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 212, 82, 0.42), rgba(255, 79, 163, 0.2), transparent 72%);
+      filter: blur(12px);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.7; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #2d1b69, #541d6d 55%, #8b2267);
+      border: 2px solid rgba(255, 224, 130, 0.72);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(180deg, #ffcf60, #ff6fa8);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      opacity: 0.92;
+      transition: transform 0.5s ease;
+      transform-origin: top center;
+    }
+    .envelope-wrap:hover .envelope-flap {
+      transform: rotateX(28deg);
+    }
+    .envelope-seal {
+      position: relative;
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6c2, #ffd043 52%, #e68a00);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 212, 82, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #2a123f;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-title {
+      font-size: clamp(1.9rem, 5.2vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-4), var(--accent-1));
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textFlow 5s linear infinite;
+    }
+    @keyframes textFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 260% center; }
+    }
+
+    .intro-sub {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 26px;
+    }
+    .recipient-highlight {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(110deg, #ff3e9d, #ff9933 52%, #ffd452);
+      background-size: 200% auto;
+      color: #160926;
+      font-family: inherit;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(255, 62, 157, 0.45), 0 0 36px rgba(255, 212, 82, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.4s ease;
+      animation: ctaPulse 2.4s ease-in-out infinite;
+    }
+    .cta-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      background-position: right center;
+      box-shadow: 0 16px 40px rgba(255, 62, 157, 0.58), 0 0 46px rgba(255, 212, 82, 0.42);
+    }
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 12px 34px rgba(255, 62, 157, 0.45), 0 0 26px rgba(255, 212, 82, 0.22); }
+      50% { box-shadow: 0 14px 40px rgba(255, 62, 157, 0.62), 0 0 50px rgba(255, 212, 82, 0.44); }
+    }
+
+    .intro-footer-hint {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* STAGE 2: Full Animated Greeting Card */
+    #card-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(24px) scale(0.95);
+    }
+    #card-view.visible {
+      display: block;
+      animation: cardReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(28px) scale(0.93); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-3);
+      margin-bottom: 10px;
+    }
+
+    .happy-line {
+      font-size: clamp(1.25rem, 3.6vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 22px rgba(255, 255, 255, 0.35);
+      margin-bottom: 2px;
+      opacity: 0;
+      animation: fadeSlideUp 0.65s ease 0.15s forwards;
+    }
+
+    .year-hero {
+      font-family: 'Space Grotesk', 'Outfit', sans-serif;
+      font-size: clamp(4.8rem, 18vw, 8.6rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      margin: 4px 0 14px;
+      filter: drop-shadow(0 12px 32px rgba(255, 79, 163, 0.38));
+      opacity: 0;
+      animation: popInHero 0.85s cubic-bezier(0.22, 1.35, 0.36, 1) 0.26s forwards;
+      user-select: none;
+    }
+    .year-hero .digit {
+      display: inline-block;
+      background: linear-gradient(170deg, #fffdf0 0%, var(--accent-1) 28%, var(--accent-2) 62%, var(--accent-3) 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: digitShimmer 4.5s ease-in-out infinite, floatDigit 3.6s ease-in-out infinite;
+    }
+    .year-hero .digit:nth-child(2) { animation-delay: 0.18s, 0.25s; }
+    .year-hero .digit:nth-child(3) { animation-delay: 0.36s, 0.5s; }
+    .year-hero .digit:nth-child(4) { animation-delay: 0.54s, 0.75s; }
+
+    @keyframes digitShimmer {
+      0%, 100% { background-position: 50% 0%; }
+      50% { background-position: 50% 100%; }
+    }
+    @keyframes floatDigit {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes popInHero {
+      from { opacity: 0; transform: scale(0.7) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Countdown Pill */
+    .countdown-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(8, 6, 26, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeSlideUp 0.65s ease 0.42s forwards;
+    }
+    .cd-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent-1);
+    }
+    .cd-item span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cd-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-4);
+    }
+
+    /* Animated Colorful Message Container */
+    .message-panel {
+      position: relative;
+      padding: 24px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin: 0 auto 22px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s ease 0.52s forwards;
+    }
+
+    .to-line {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3.3vw, 1.55rem);
+      color: var(--accent-1);
+      margin-bottom: 12px;
+    }
+
+    .animated-wish {
+      font-size: clamp(1.06rem, 2.7vw, 1.24rem);
+      line-height: 1.65;
+      font-weight: 500;
+      color: #f6f4ff;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .animated-wish.swap {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .wish-word-highlight {
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textFlow 4s linear infinite;
+    }
+
+    .color-ribbons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .ribbon-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #0e0820;
+      animation: pillBob 3s ease-in-out infinite;
+    }
+    .ribbon-pill:nth-child(1) { background: linear-gradient(135deg, #ffe066, #ffaa33); animation-delay: 0s; }
+    .ribbon-pill:nth-child(2) { background: linear-gradient(135deg, #ff6fb7, #ff3e9d); color: #fff; animation-delay: 0.2s; }
+    .ribbon-pill:nth-child(3) { background: linear-gradient(135deg, #5ef2ff, #2fa8ff); animation-delay: 0.4s; }
+    .ribbon-pill:nth-child(4) { background: linear-gradient(135deg, #8dff7a, #32d67c); animation-delay: 0.6s; }
+    @keyframes pillBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .from-line {
+      margin-top: 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .from-line strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    /* Theme Picker Row */
+    .theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .theme-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .theme-btn .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .theme-btn.active, .theme-btn:hover {
+      color: #fff;
+      border-color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Card Action Buttons */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.17);
+      border-color: var(--accent-1);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #25d366, #129f54);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.36);
+      padding: 13px 22px;
+    }
+    .btn-wa:hover {
+      background: linear-gradient(135deg, #32e274, #16b560);
+    }
+
+    /* Floating Bottom Hint */
+    .tap-hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(12, 10, 32, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* WhatsApp Trigger Studio Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 3, 15, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.24s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      background: linear-gradient(160deg, #161136, #0d1629);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.7);
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-header h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .modal-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 8, 24, 0.72);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--wa-green);
+    }
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+    .field small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .hosting-note {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 212, 82, 0.12);
+      border: 1px solid rgba(255, 212, 82, 0.34);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #ffe8a3;
+    }
+    .hosting-note.ok {
+      background: rgba(37, 211, 102, 0.12);
+      border-color: rgba(37, 211, 102, 0.36);
+      color: #b7f7cc;
+    }
+
+    /* WhatsApp Chat Bubble Preview */
+    .wa-preview-shell {
+      border-radius: 20px;
+      background: var(--wa-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .wa-header {
+      background: #1f2c34;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wa-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4fa3, #ffd452);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #160926;
+    }
+    .wa-chat-meta strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #e9edef;
+    }
+    .wa-chat-meta span {
+      font-size: 0.72rem;
+      color: #8696a0;
+    }
+    .wa-badge-preview {
+      margin-left: auto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(37, 211, 102, 0.18);
+      color: #5ef296;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .wa-body {
+      padding: 14px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .wa-bubble {
+      background: var(--wa-bubble);
+      border-radius: 14px 4px 14px 14px;
+      overflow: hidden;
+      max-width: 100%;
+      margin-left: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .wa-cta-preview-wrap {
+      position: relative;
+      background: #0a0826;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .wa-cta-preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wa-cta-stamp {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .stamp-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(12, 8, 36, 0.72);
+      border: 1px solid rgba(255, 224, 130, 0.55);
+      backdrop-filter: blur(6px);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #ffe8a3;
+    }
+    .wa-bubble-text {
+      padding: 10px 12px 6px;
+      font-size: 0.84rem;
+      line-height: 1.46;
+      color: #e9edef;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wa-bubble-time {
+      padding: 0 12px 8px;
+      text-align: right;
+      font-size: 0.68rem;
+      color: rgba(233, 237, 239, 0.68);
+    }
+    .wa-link-strip {
+      margin: 6px 8px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      border-left: 3px solid #25d366;
+    }
+    .wa-link-strip strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+    .wa-link-strip span {
+      display: block;
+      font-size: 0.72rem;
+      color: #aebac1;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .studio-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .studio-actions .span-2 {
+      grid-column: span 2;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(16, 20, 38, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 780px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .glass-card {
+        padding: 28px 18px;
+      }
+      .brand-text-long {
+        display: none;
+      }
+      .studio-actions {
+        grid-template-columns: 1fr;
+      }
+      .studio-actions .span-2 {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body data-theme="royal">
+  <!-- Ambient Glow Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- Interactive Fireworks & Confetti Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand-chip">
+      <span class="brand-dot"></span>
+      <span>2027 <span class="brand-text-long">· Digital Greeting Card</span></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="sound-toggle" title="Toggle festive chime">
+        <span id="sound-icon">🔇</span>
+        <span class="brand-text-long" id="sound-label">Sound</span>
+      </button>
+      <button type="button" class="icon-btn wa-top" id="open-wa-top" title="Send via WhatsApp">
+        <span>💬</span>
+        <span>WhatsApp</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- STAGE 1: Sealed Call-to-Action Envelope -->
+    <section class="glass-card" id="intro-view" aria-label="New Year 2027 Surprise Trigger">
+      <div class="intro-badge" id="intro-badge">✨ A Special 2027 Surprise ✨</div>
+
+      <div class="envelope-wrap" id="envelope-trigger" role="button" tabindex="0" aria-label="Tap to open your New Year 2027 greeting card">
+        <div class="envelope-glow"></div>
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">2027</div>
+        </div>
+      </div>
+
+      <h1 class="intro-title">
+        Someone Sent You a <span class="gradient-text">New Year 2027</span> Celebration!
+      </h1>
+      <p class="intro-sub" id="intro-sub">
+        Tap below to burst the fireworks, unlock your colorful animated message, and step into a radiant new year.
+      </p>
+
+      <button type="button" class="cta-primary" id="open-card-btn">
+        <span>🎉 Tap to Open Card</span>
+        <span aria-hidden="true">▸</span>
+      </button>
+
+      <p class="intro-footer-hint">Tip: Works beautifully with sound on &amp; tap anywhere for fireworks ✨</p>
+    </section>
+
+    <!-- STAGE 2: Colorful Animated Greeting Card -->
+    <section class="glass-card" id="card-view" aria-label="Happy New Year 2027 Greeting Card">
+      <div class="card-eyebrow" id="card-eyebrow">🎆 Cheers to New Beginnings 🎆</div>
+      <div class="happy-line">Happy New Year</div>
+      <div class="year-hero" aria-label="2027">
+        <span class="digit">2</span><span class="digit">0</span><span class="digit">2</span><span class="digit">7</span>
+      </div>
+
+      <div class="countdown-box" id="countdown-box" aria-live="polite">
+        <span class="cd-label">✨ Loading 2027 clock…</span>
+      </div>
+
+      <div class="message-panel">
+        <div class="to-line" id="card-to">Dear Friend,</div>
+        <div class="animated-wish" id="card-wish">
+          <span>Wishing you <span class="wish-word-highlight">365 days of vibrant joy</span>, fearless dreams, and unforgettable moments!</span>
+          <span>May every sunrise in 2027 bring fresh hope, laughter, and magic to your doorstep.</span>
+        </div>
+        <div class="color-ribbons" aria-hidden="true">
+          <span class="ribbon-pill">✨ Bright Joy</span>
+          <span class="ribbon-pill">💖 Endless Love</span>
+          <span class="ribbon-pill">🚀 Big Dreams</span>
+          <span class="ribbon-pill">🍀 Good Vibes</span>
+        </div>
+        <div class="from-line" id="card-from">With warmth &amp; sparkle, <strong>Your Friend</strong></div>
+      </div>
+
+      <div class="theme-row" role="group" aria-label="Color theme picker">
+        <button type="button" class="theme-btn active" data-theme-pick="royal">
+          <span class="swatch" style="background: linear-gradient(135deg,#ffd452,#ff4fa3);"></span>
+          Royal Fireworks
+        </button>
+        <button type="button" class="theme-btn" data-theme-pick="neon">
+          <span class="swatch" style="background: linear-gradient(135deg,#00f5ff,#ff45d9);"></span>
+          Neon Carnival
+        </button>
+        <button type="button" class="theme-btn" data-theme-pick="gold">
+          <span class="swatch" style="background: linear-gradient(135deg,#ffe28a,#ff6b6b);"></span>
+          Golden Luxe
+        </button>
+        <button type="button" class="theme-btn" data-theme-pick="aurora">
+          <span class="swatch" style="background: linear-gradient(135deg,#4dffbe,#c77dff);"></span>
+          Aurora Dreams
+        </button>
+      </div>
+
+      <div class="card-actions">
+        <button type="button" class="btn btn-wa" id="open-wa-card">
+          <span>📲 Send via WhatsApp</span>
+        </button>
+        <button type="button" class="btn" id="next-wish-btn">
+          <span>✨ Spark Another Wish</span>
+        </button>
+        <button type="button" class="btn" id="burst-fw-btn">
+          <span>🎆 Fireworks Finale</span>
+        </button>
+        <button type="button" class="btn" id="replay-btn">
+          <span>🔁 Replay</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="tap-hint" id="tap-hint">Tap anywhere on the sky to launch fireworks 🎆</div>
+
+  <!-- WhatsApp Message Trigger & CTA Image Studio Modal -->
+  <div class="modal-backdrop" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="wa-modal-title">📲 WhatsApp Message Trigger Studio</h2>
+          <p>Personalize your message, preview the Call-to-Action trigger image in WhatsApp, and send in one tap.</p>
+        </div>
+        <button type="button" class="close-btn" id="close-wa-modal" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left: Controls -->
+        <div class="form-panel">
+          <div class="field-row">
+            <div class="field">
+              <label for="input-to">Recipient Name (To)</label>
+              <input id="input-to" type="text" maxlength="40" placeholder="e.g. Priya, Rahul, Family" />
+            </div>
+            <div class="field">
+              <label for="input-from">Your Name (From)</label>
+              <input id="input-from" type="text" maxlength="40" placeholder="e.g. Naveen" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="input-phone">WhatsApp Number (Optional)</label>
+              <input id="input-phone" type="tel" placeholder="e.g. 919876543210" />
+              <small>Leave blank to pick any contact or group in WhatsApp.</small>
+            </div>
+            <div class="field">
+              <label for="input-theme">Card Color Theme</label>
+              <select id="input-theme">
+                <option value="royal">Royal Fireworks (Gold &amp; Magenta)</option>
+                <option value="neon">Neon Carnival (Cyan &amp; Violet)</option>
+                <option value="gold">Golden Luxe (Champagne &amp; Coral)</option>
+                <option value="aurora">Aurora Dreams (Mint &amp; Sky)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-preset">Animated Wish Preset</label>
+            <select id="input-preset">
+              <option value="0">Vibrant Joy &amp; Magic</option>
+              <option value="1">Big Dreams &amp; Fearless Wins</option>
+              <option value="2">Warm Love, Health &amp; Laughter</option>
+              <option value="3">Adventure, Color &amp; Sparkle</option>
+              <option value="custom">Write My Own Custom Message…</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-msg">Custom Card Message</label>
+            <textarea id="input-msg" maxlength="260" placeholder="Write a warm, colorful New Year 2027 message…"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="input-url">Hosted Card Link (for clickable WhatsApp preview)</label>
+            <input id="input-url" type="url" placeholder="https://your-site.netlify.app/ (optional)" />
+            <small>When hosted online (HTTPS), WhatsApp automatically pulls the CTA trigger image preview from this link!</small>
+          </div>
+
+          <div class="hosting-note" id="hosting-note">
+            <strong>💡 Two ways to show the CTA image in WhatsApp:</strong><br />
+            1. <strong>Instant (No Hosting):</strong> Tap <em>Share Image + Text</em> on mobile or <em>Download CTA Image</em> and attach it with the pre-filled WhatsApp message.<br />
+            2. <strong>Clickable Preview Card:</strong> Drop this folder on Netlify Drop / Vercel / GitHub Pages and paste your <code>https://</code> URL above so WhatsApp auto-shows the CTA card!
+          </div>
+        </div>
+
+        <!-- Right: Live WhatsApp Preview & Actions -->
+        <div>
+          <div class="wa-preview-shell">
+            <div class="wa-header">
+              <div class="wa-avatar">27</div>
+              <div class="wa-chat-meta">
+                <strong id="wa-preview-contact">WhatsApp Contact / Group</strong>
+                <span>Message Trigger Preview</span>
+              </div>
+              <span class="wa-badge-preview">CTA Preview</span>
+            </div>
+            <div class="wa-body">
+              <div class="wa-bubble">
+                <div class="wa-cta-preview-wrap">
+                  <img id="wa-cta-img" src="./whatsapp-cta.jpg" alt="Happy New Year 2027 — Tap to Open Card" />
+                  <div class="wa-cta-stamp" id="wa-cta-stamp">
+                    <span class="stamp-pill" id="stamp-to" style="display:none;">For Friend</span>
+                    <span class="stamp-pill" id="stamp-from" style="display:none;">From You</span>
+                  </div>
+                </div>
+                <div class="wa-link-strip" id="wa-link-strip">
+                  <strong>✨ Happy New Year 2027! Tap to Open Card</strong>
+                  <span id="wa-preview-domain">Interactive Animated Greeting Card · Fireworks &amp; Wishes</span>
+                </div>
+                <div class="wa-bubble-text" id="wa-preview-text"></div>
+                <div class="wa-bubble-time">23:59 ✓✓</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-actions">
+            <button type="button" class="btn btn-wa span-2" id="send-wa-btn">
+              <span>🚀 Trigger &amp; Send via WhatsApp</span>
+            </button>
+            <button type="button" class="btn" id="share-native-btn">
+              <span>📎 Share Image + Text</span>
+            </button>
+            <button type="button" class="btn" id="download-cta-btn">
+              <span>⬇️ Download CTA Image</span>
+            </button>
+            <button type="button" class="btn" id="copy-msg-btn">
+              <span>📋 Copy Message</span>
+            </button>
+            <button type="button" class="btn" id="copy-link-btn">
+              <span>🔗 Copy Card Link</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- WISH PRESETS ---------------- */
+      const WISHES = [
+        {
+          lead: 'Wishing you ',
+          highlight: '365 days of vibrant joy',
+          rest: ', fearless dreams, and unforgettable moments! May every sunrise in 2027 bring fresh hope, laughter, and magic to your doorstep.'
+        },
+        {
+          lead: 'May 2027 unlock ',
+          highlight: 'your biggest breakthroughs yet',
+          rest: '! Here is to bold adventures, sparkling victories, and a sky full of colors guiding every step forward.'
+        },
+        {
+          lead: 'Sending you ',
+          highlight: 'radiant health, peace & endless love',
+          rest: ' all year long. May your home overflow with warmth, happy memories, and reasons to smile every single day.'
+        },
+        {
+          lead: 'Let us paint 2027 in ',
+          highlight: 'gold, laughter & wild sparkle',
+          rest: '! Cheers to fresh chapters, cherished friends, and dreams turning brightly into reality.'
+        }
+      ];
+
+      const THEME_PALETTES = {
+        royal: ['#ffd452', '#ff4fa3', '#2ee6ff', '#7cff6b', '#fff5c2', '#b967ff'],
+        neon: ['#00f5ff', '#ff45d9', '#ffe600', '#8a5cff', '#4dffbe', '#ff6e6e'],
+        gold: ['#ffe28a', '#ffb347', '#fff6d6', '#ff6b6b', '#ffd043', '#ffa15a'],
+        aurora: ['#4dffbe', '#3ddcff', '#c77dff', '#ffe66d', '#9ef0ff', '#7cff9b']
+      };
+
+      /* ---------------- STATE ---------------- */
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        to: (params.get('to') || '').trim().slice(0, 40),
+        from: (params.get('from') || '').trim().slice(0, 40),
+        msg: (params.get('msg') || '').trim().slice(0, 260),
+        theme: ['royal', 'neon', 'gold', 'aurora'].includes(params.get('theme')) ? params.get('theme') : 'royal',
+        wishIndex: 0,
+        soundOn: false,
+        opened: false
+      };
+
+      /* ---------------- ELEMENTS ---------------- */
+      const introView = document.getElementById('intro-view');
+      const cardView = document.getElementById('card-view');
+      const introBadge = document.getElementById('intro-badge');
+      const introSub = document.getElementById('intro-sub');
+      const cardTo = document.getElementById('card-to');
+      const cardWish = document.getElementById('card-wish');
+      const cardFrom = document.getElementById('card-from');
+      const countdownBox = document.getElementById('countdown-box');
+      const toastEl = document.getElementById('toast');
+
+      const waModal = document.getElementById('wa-modal');
+      const inputTo = document.getElementById('input-to');
+      const inputFrom = document.getElementById('input-from');
+      const inputPhone = document.getElementById('input-phone');
+      const inputTheme = document.getElementById('input-theme');
+      const inputPreset = document.getElementById('input-preset');
+      const inputMsg = document.getElementById('input-msg');
+      const inputUrl = document.getElementById('input-url');
+      const hostingNote = document.getElementById('hosting-note');
+      const waPreviewContact = document.getElementById('wa-preview-contact');
+      const waPreviewText = document.getElementById('wa-preview-text');
+      const waPreviewDomain = document.getElementById('wa-preview-domain');
+      const waCtaImg = document.getElementById('wa-cta-img');
+      const stampTo = document.getElementById('stamp-to');
+      const stampFrom = document.getElementById('stamp-from');
+
+      /* ---------------- TOAST ---------------- */
+      let toastTimer = null;
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      /* ---------------- APPLY THEME & TEXT SAFELY ---------------- */
+      function setTheme(themeName) {
+        if (!THEME_PALETTES[themeName]) return;
+        state.theme = themeName;
+        document.body.setAttribute('data-theme', themeName);
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.themePick === themeName);
+        });
+        inputTheme.value = themeName;
+      }
+
+      function renderWishObject(wish) {
+        cardWish.classList.add('swap');
+        setTimeout(() => {
+          cardWish.textContent = '';
+          const p = document.createElement('span');
+          p.appendChild(document.createTextNode(wish.lead));
+          const hl = document.createElement('span');
+          hl.className = 'wish-word-highlight';
+          hl.textContent = wish.highlight;
+          p.appendChild(hl);
+          p.appendChild(document.createTextNode(wish.rest));
+          cardWish.appendChild(p);
+          cardWish.classList.remove('swap');
+        }, 190);
+      }
+
+      function renderCustomMessage(text) {
+        cardWish.classList.add('swap');
+        setTimeout(() => {
+          cardWish.textContent = '';
+          const lines = text.split('\n').filter(Boolean);
+          lines.forEach((line, idx) => {
+            const span = document.createElement('span');
+            if (idx === 0) span.className = 'wish-word-highlight';
+            span.textContent = line;
+            cardWish.appendChild(span);
+          });
+          cardWish.classList.remove('swap');
+        }, 190);
+      }
+
+      function applyCardContent() {
+        const displayTo = state.to || 'Friend';
+        const displayFrom = state.from || 'Your Friend';
+
+        introBadge.textContent = state.to
+          ? `✨ A Special 2027 Surprise for ${state.to} ✨`
+          : '✨ A Special 2027 Surprise ✨';
+
+        introSub.textContent = '';
+        if (state.from) {
+          const strong = document.createElement('strong');
+          strong.className = 'recipient-highlight';
+          strong.textContent = state.from;
+          introSub.appendChild(strong);
+          introSub.appendChild(document.createTextNode(' sent you a colorful animated New Year 2027 card! Tap below to burst the fireworks & unlock your message.'));
+        } else {
+          introSub.textContent = 'Tap below to burst the fireworks, unlock your colorful animated message, and step into a radiant new year.';
+        }
+
+        cardTo.textContent = `Dear ${displayTo},`;
+        cardFrom.textContent = '';
+        cardFrom.appendChild(document.createTextNode('With warmth & sparkle, '));
+        const strongFrom = document.createElement('strong');
+        strongFrom.textContent = displayFrom;
+        cardFrom.appendChild(strongFrom);
+
+        if (state.msg) {
+          renderCustomMessage(state.msg);
+        } else {
+          renderWishObject(WISHES[state.wishIndex % WISHES.length]);
+        }
+      }
+
+      /* ---------------- LIVE 2027 COUNTDOWN ---------------- */
+      function updateCountdown() {
+        const target = new Date('2027-01-01T00:00:00').getTime();
+        const now = Date.now();
+        const diff = target - now;
+
+        countdownBox.textContent = '';
+        if (diff <= 0) {
+          const label = document.createElement('span');
+          label.className = 'cd-label';
+          label.textContent = '🎉 Welcome to 2027! Let the Celebration Shine! 🎉';
+          countdownBox.appendChild(label);
+          return;
+        }
+
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        const lead = document.createElement('span');
+        lead.className = 'cd-label';
+        lead.textContent = 'Countdown to 2027:';
+        countdownBox.appendChild(lead);
+
+        const units = [
+          ...(days > 0 ? [[days, 'd']] : []),
+          [String(hrs).padStart(2, '0'), 'h'],
+          [String(mins).padStart(2, '0'), 'm'],
+          [String(secs).padStart(2, '0'), 's']
+        ];
+        units.forEach(([val, lbl]) => {
+          const item = document.createElement('span');
+          item.className = 'cd-item';
+          item.appendChild(document.createTextNode(String(val)));
+          const s = document.createElement('span');
+          s.textContent = lbl;
+          item.appendChild(s);
+          countdownBox.appendChild(item);
+        });
+      }
+
+      /* ---------------- WEB AUDIO CELEBRATION CHIME ---------------- */
+      let audioCtx = null;
+      function playChime() {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          const now = audioCtx.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.09 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.72);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.75);
+          });
+        } catch (_) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function playPop() {
+        if (!state.soundOn || !audioCtx) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const now = audioCtx.currentTime;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240 + Math.random() * 200, now);
+          osc.frequency.exponentialRampToValueAtTime(60, now + 0.16);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } catch (_) {}
+      }
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        document.getElementById('sound-icon').textContent = state.soundOn ? '🔊' : '🔇';
+        if (state.soundOn) {
+          playChime();
+          showToast('Celebration sound ON 🎶');
+        } else {
+          showToast('Sound muted');
+        }
+      });
+
+      /* ---------------- FIREWORKS & CONFETTI CANVAS ENGINE ---------------- */
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+      const rockets = [];
+      const particles = [];
+      const confettis = [];
+      const stars = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars.length = 0;
+        const count = Math.min(90, Math.floor((W * H) / 14000));
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 1.5 + 0.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.008
+          });
+        }
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function pickColor() {
+        const pal = THEME_PALETTES[state.theme] || THEME_PALETTES.royal;
+        return pal[Math.floor(Math.random() * pal.length)];
+      }
+
+      function burstFirework(x, y, count = 48) {
+        const colorA = pickColor();
+        const colorB = pickColor();
+        playPop();
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+          const speed = 1.6 + Math.random() * 4.8;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.014,
+            color: i % 2 === 0 ? colorA : colorB,
+            size: 1.8 + Math.random() * 2.2,
+            gravity: 0.045,
+            trail: []
+          });
+        }
+        // Inner sparkle ring
+        for (let i = 0; i < 16; i++) {
+          const angle = (Math.PI * 2 * i) / 16;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * (1.1 + Math.random() * 0.9),
+            vy: Math.sin(angle) * (1.1 + Math.random() * 0.9),
+            alpha: 1,
+            decay: 0.022,
+            color: '#ffffff',
+            size: 1.6,
+            gravity: 0.02,
+            trail: []
+          });
+        }
+      }
+
+      function launchRocket(targetX, targetY) {
+        const sx = targetX ?? (W * 0.14 + Math.random() * W * 0.72);
+        const ty = targetY ?? (H * 0.12 + Math.random() * H * 0.36);
+        rockets.push({
+          x: sx,
+          y: H + 10,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(Math.sqrt(2 * 0.16 * (H - ty)) + Math.random() * 1.2),
+          targetY: ty,
+          color: pickColor()
+        });
+      }
+
+      function spawnConfettiBurst(amount = 65) {
+        for (let i = 0; i < amount; i++) {
+          confettis.push({
+            x: W * 0.5 + (Math.random() - 0.5) * Math.min(W * 0.7, 420),
+            y: H * 0.45 + (Math.random() - 0.5) * 80,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -Math.random() * 10 - 3,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.28,
+            color: pickColor(),
+            life: 1,
+            decay: 0.005 + Math.random() * 0.004
+          });
+        }
+      }
+
+      function fireFinale(waves = 5) {
+        for (let i = 0; i < waves; i++) {
+          setTimeout(() => {
+            launchRocket();
+            if (i % 2 === 0) launchRocket();
+          }, i * 240);
+        }
+      }
+
+      let lastAutoLaunch = 0;
+      function animate(ts) {
+        ctx.clearRect(0, 0, W, H);
+
+        // Twinkling stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const a = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Auto fireworks cadence
+        const interval = state.opened ? 1150 : 2100;
+        if (ts - lastAutoLaunch > interval && rockets.length < 4) {
+          lastAutoLaunch = ts;
+          launchRocket();
+        }
+
+        // Update rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += 0.16;
+
+          ctx.fillStyle = r.color;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (r.vy >= -0.6 || r.y <= r.targetY) {
+            burstFirework(r.x, r.y, state.opened ? 54 : 36);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Update firework particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.trail.push([p.x, p.y]);
+          if (p.trail.length > 5) p.trail.shift();
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.985;
+          p.vy = p.vy * 0.985 + p.gravity;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          if (p.trail.length > 1) {
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = p.alpha * 0.45;
+            ctx.lineWidth = p.size * 0.7;
+            ctx.beginPath();
+            ctx.moveTo(p.trail[0][0], p.trail[0][1]);
+            for (let t = 1; t < p.trail.length; t++) ctx.lineTo(p.trail[t][0], p.trail[t][1]);
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Update confetti
+        for (let i = confettis.length - 1; i >= 0; i--) {
+          const c = confettis[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vx *= 0.97;
+          c.vy += 0.22;
+          c.rot += c.vRot;
+          c.life -= c.decay;
+          if (c.life <= 0 || c.y > H + 30) {
+            confettis.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.globalAlpha = Math.min(1, c.life * 1.4);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+
+      // Tap anywhere on background to launch firework burst
+      document.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, input, textarea, select, .modal-sheet, .envelope-wrap')) return;
+        burstFirework(e.clientX, e.clientY, 44);
+      });
+
+      /* ---------------- STAGE TRANSITIONS ---------------- */
+      function openCard() {
+        state.opened = true;
+        introView.classList.add('hidden');
+        cardView.classList.add('visible');
+        playChime();
+        spawnConfettiBurst(90);
+        fireFinale(5);
+      }
+
+      function replayCard() {
+        state.opened = false;
+        cardView.classList.remove('visible');
+        introView.classList.remove('hidden');
+        burstFirework(W * 0.5, H * 0.35, 36);
+      }
+
+      document.getElementById('open-card-btn').addEventListener('click', openCard);
+      const envTrigger = document.getElementById('envelope-trigger');
+      envTrigger.addEventListener('click', openCard);
+      envTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
+      });
+
+      document.getElementById('next-wish-btn').addEventListener('click', () => {
+        state.msg = '';
+        state.wishIndex = (state.wishIndex + 1) % WISHES.length;
+        renderWishObject(WISHES[state.wishIndex]);
+        burstFirework(W * 0.5 + (Math.random() - 0.5) * 200, H * 0.28, 42);
+        spawnConfettiBurst(32);
+      });
+
+      document.getElementById('burst-fw-btn').addEventListener('click', () => {
+        playChime();
+        spawnConfettiBurst(75);
+        fireFinale(6);
+      });
+
+      document.getElementById('replay-btn').addEventListener('click', replayCard);
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setTheme(btn.dataset.themePick);
+          burstFirework(W * 0.5, H * 0.26, 40);
+          updateWaPreview();
+        });
+      });
+
+      /* ---------------- WHATSAPP TRIGGER STUDIO ---------------- */
+      function getBasePublicUrl() {
+        const custom = inputUrl.value.trim();
+        if (custom) return custom;
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          return `${window.location.origin}${window.location.pathname}`;
+        }
+        return '';
+      }
+
+      function buildShareUrl() {
+        const base = getBasePublicUrl();
+        if (!base) return '';
+        const u = new URL(base);
+        const to = inputTo.value.trim();
+        const from = inputFrom.value.trim();
+        const msg = inputMsg.value.trim();
+        const theme = inputTheme.value;
+
+        if (to) u.searchParams.set('to', to);
+        if (from) u.searchParams.set('from', from);
+        if (theme && theme !== 'royal') u.searchParams.set('theme', theme);
+        if (inputPreset.value === 'custom' && msg) {
+          u.searchParams.set('msg', msg);
+        }
+        return u.toString();
+      }
+
+      function buildWhatsAppMessage() {
+        const to = inputTo.value.trim();
+        const from = inputFrom.value.trim();
+        const presetVal = inputPreset.value;
+        const customMsg = inputMsg.value.trim();
+        const shareUrl = buildShareUrl();
+
+        const greeting = to ? `Hey *${to}*! ✨` : `Hey there! ✨`;
+        const body = presetVal === 'custom' && customMsg
+          ? customMsg
+          : `${WISHES[Number(presetVal) || 0].lead}${WISHES[Number(presetVal) || 0].highlight}${WISHES[Number(presetVal) || 0].rest}`;
+
+        const lines = [
+          `🎆 *HAPPY NEW YEAR 2027!* 🎆`,
+          ``,
+          greeting,
+          body,
+          ``,
+          `👇 *TAP TO OPEN YOUR COLORFUL ANIMATED CARD* 👇`
+        ];
+        if (shareUrl) {
+          lines.push(shareUrl);
+        } else {
+          lines.push(`_(Open the attached New Year 2027 greeting card to see the fireworks & animation!)_`);
+        }
+        if (from) {
+          lines.push(``, `— With sparkle & joy, *${from}* 💖`);
+        }
+        return lines.join('\n');
+      }
+
+      function updateWaPreview() {
+        const to = inputTo.value.trim();
+        const from = inputFrom.value.trim();
+        const phone = inputPhone.value.replace(/[^\d]/g, '');
+        const shareUrl = buildShareUrl();
+
+        waPreviewContact.textContent = phone
+          ? `+${phone}`
+          : (to || 'WhatsApp Contact / Group');
+
+        if (to) {
+          stampTo.style.display = 'inline-block';
+          stampTo.textContent = `For ${to}`;
+        } else {
+          stampTo.style.display = 'none';
+        }
+        if (from) {
+          stampFrom.style.display = 'inline-block';
+          stampFrom.textContent = `From ${from}`;
+        } else {
+          stampFrom.style.display = 'none';
+        }
+
+        const isHttps = shareUrl.startsWith('https://');
+        if (isHttps) {
+          try {
+            waPreviewDomain.textContent = new URL(shareUrl).hostname + ' · Tap to Open Your 2027 Card';
+          } catch (_) {
+            waPreviewDomain.textContent = shareUrl;
+          }
+          hostingNote.classList.add('ok');
+          hostingNote.textContent = '✅ HTTPS link ready! When sent in WhatsApp, WhatsApp will fetch og:image (whatsapp-cta.jpg) automatically as your clickable Call-to-Action preview.';
+        } else {
+          waPreviewDomain.textContent = 'Local Mode · Attach whatsapp-cta.jpg or deploy to HTTPS';
+          hostingNote.classList.remove('ok');
+          hostingNote.textContent = '';
+          const b = document.createElement('strong');
+          b.textContent = '💡 Two ways to show the CTA image in WhatsApp: ';
+          hostingNote.appendChild(b);
+          hostingNote.appendChild(document.createTextNode('1) Click "Share Image + Text" (mobile) or "Download CTA Image" and attach it directly in WhatsApp with the message. 2) Host this folder on Netlify Drop / Vercel / GitHub Pages and paste your https:// URL above for an auto-generated clickable preview card!'));
+        }
+
+        waPreviewText.textContent = buildWhatsAppMessage();
+      }
+
+      function syncStudioFromState() {
+        inputTo.value = state.to;
+        inputFrom.value = state.from;
+        inputTheme.value = state.theme;
+        if (state.msg) {
+          inputPreset.value = 'custom';
+          inputMsg.value = state.msg;
+        } else {
+          inputPreset.value = String(state.wishIndex % WISHES.length);
+          const w = WISHES[state.wishIndex % WISHES.length];
+          inputMsg.value = `${w.lead}${w.highlight}${w.rest}`;
+        }
+        if ((window.location.protocol === 'https:' || window.location.protocol === 'http:') && !inputUrl.value) {
+          inputUrl.value = `${window.location.origin}${window.location.pathname}`;
+        }
+        updateWaPreview();
+      }
+
+      function openWaModal() {
+        syncStudioFromState();
+        waModal.classList.add('open');
+      }
+      function closeWaModal() {
+        waModal.classList.remove('open');
+      }
+
+      document.getElementById('open-wa-top').addEventListener('click', openWaModal);
+      document.getElementById('open-wa-card').addEventListener('click', openWaModal);
+      document.getElementById('close-wa-modal').addEventListener('click', closeWaModal);
+      waModal.addEventListener('click', (e) => {
+        if (e.target === waModal) closeWaModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && waModal.classList.contains('open')) closeWaModal();
+      });
+
+      [inputTo, inputFrom, inputPhone, inputMsg, inputUrl].forEach(el => {
+        el.addEventListener('input', () => {
+          if (el === inputTo) state.to = inputTo.value.trim();
+          if (el === inputFrom) state.from = inputFrom.value.trim();
+          if (el === inputMsg) {
+            inputPreset.value = 'custom';
+            state.msg = inputMsg.value.trim();
+          }
+          applyCardContent();
+          updateWaPreview();
+        });
+      });
+
+      inputTheme.addEventListener('change', () => {
+        setTheme(inputTheme.value);
+        updateWaPreview();
+      });
+
+      inputPreset.addEventListener('change', () => {
+        if (inputPreset.value !== 'custom') {
+          const idx = Number(inputPreset.value);
+          state.wishIndex = idx;
+          state.msg = '';
+          const w = WISHES[idx];
+          inputMsg.value = `${w.lead}${w.highlight}${w.rest}`;
+          applyCardContent();
+        }
+        updateWaPreview();
+      });
+
+      /* ---------------- CTA IMAGE RENDER / DOWNLOAD ---------------- */
+      async function generatePersonalizedCtaBlob() {
+        const to = inputTo.value.trim();
+        const from = inputFrom.value.trim();
+
+        // Try drawing personalized stamps onto canvas using the CTA image
+        try {
+          if (!waCtaImg.complete || !waCtaImg.naturalWidth) {
+            throw new Error('Image not loaded');
+          }
+          const c = document.createElement('canvas');
+          const cw = waCtaImg.naturalWidth;
+          const ch = waCtaImg.naturalHeight;
+          c.width = cw;
+          c.height = ch;
+          const cx = c.getContext('2d');
+          cx.drawImage(waCtaImg, 0, 0, cw, ch);
+
+          if (to || from) {
+            const drawPill = (label, alignRight) => {
+              cx.font = `700 ${Math.round(ch * 0.042)}px Outfit, Arial, sans-serif`;
+              const padX = Math.round(cw * 0.025);
+              const metrics = cx.measureText(label);
+              const bw = metrics.width + padX * 2;
+              const bh = Math.round(ch * 0.082);
+              const bx = alignRight ? cw - bw - Math.round(cw * 0.03) : Math.round(cw * 0.03);
+              const by = Math.round(ch * 0.04);
+
+              cx.fillStyle = 'rgba(12, 8, 36, 0.78)';
+              cx.strokeStyle = 'rgba(255, 224, 130, 0.8)';
+              cx.lineWidth = Math.max(2, Math.round(ch * 0.004));
+              cx.beginPath();
+              cx.roundRect(bx, by, bw, bh, bh / 2);
+              cx.fill();
+              cx.stroke();
+
+              cx.fillStyle = '#ffe8a3';
+              cx.textBaseline = 'middle';
+              cx.fillText(label, bx + padX, by + bh / 2 + 1);
+            };
+            if (to) drawPill(`For ${to}`, false);
+            if (from) drawPill(`From ${from}`, true);
+          }
+
+          return await new Promise((resolve, reject) => {
+            c.toBlob(blob => (blob ? resolve(blob) : reject(new Error('Blob failed'))), 'image/jpeg', 0.9);
+          });
+        } catch (_) {
+          return null;
+        }
+      }
+
+      document.getElementById('download-cta-btn').addEventListener('click', async () => {
+        const blob = await generatePersonalizedCtaBlob();
+        const a = document.createElement('a');
+        if (blob) {
+          const url = URL.createObjectURL(blob);
+          a.href = url;
+          a.download = inputTo.value.trim()
+            ? `new-year-2027-for-${inputTo.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jpg`
+            : 'new-year-2027-whatsapp-cta.jpg';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('Downloaded CTA trigger image! 🎉');
+        } else {
+          // Fallback for file:// canvas tainting
+          a.href = './whatsapp-cta.jpg';
+          a.download = 'whatsapp-cta.jpg';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('Saved whatsapp-cta.jpg! Ready to attach in WhatsApp.');
+        }
+      });
+
+      document.getElementById('send-wa-btn').addEventListener('click', () => {
+        const text = buildWhatsAppMessage();
+        const phone = inputPhone.value.replace(/[^\d]/g, '');
+        const encoded = encodeURIComponent(text);
+        const waUrl = phone
+          ? `https://wa.me/${phone}?text=${encoded}`
+          : `https://wa.me/?text=${encoded}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast('Opening WhatsApp message trigger… 📲');
+      });
+
+      document.getElementById('share-native-btn').addEventListener('click', async () => {
+        const text = buildWhatsAppMessage();
+        if (!navigator.share) {
+          showToast('Use "Trigger & Send via WhatsApp" + attach the downloaded CTA image.');
+          return;
+        }
+        try {
+          let blob = await generatePersonalizedCtaBlob();
+          if (!blob && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+            const resp = await fetch('./whatsapp-cta.jpg');
+            if (resp.ok) blob = await resp.blob();
+          }
+          if (blob && navigator.canShare) {
+            const file = new File([blob], 'new-year-2027-cta.jpg', { type: 'image/jpeg' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: 'Happy New Year 2027!', text, files: [file] });
+              return;
+            }
+          }
+          await navigator.share({ title: 'Happy New Year 2027!', text });
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            showToast('Could not open native share sheet — try Download + Send on WhatsApp.');
+          }
+        }
+      });
+
+      async function copyText(text, okMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(okMsg);
+        }
+      }
+
+      document.getElementById('copy-msg-btn').addEventListener('click', () => {
+        copyText(buildWhatsAppMessage(), 'WhatsApp message copied! 📋');
+      });
+
+      document.getElementById('copy-link-btn').addEventListener('click', () => {
+        const url = buildShareUrl();
+        if (!url) {
+          showToast('Host this folder online first (Netlify/Vercel) to get a shareable link!');
+          return;
+        }
+        copyText(url, 'Personalized card link copied! 🔗');
+      });
+
+      /* ---------------- INIT ---------------- */
+      setTheme(state.theme);
+      applyCardContent();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      syncStudioFromState();
+
+      // Open studio directly if ?mode=share
+      if (params.get('mode') === 'share') {
+        openWaModal();
+      }
+      // Auto-open card if ?open=1
+      if (params.get('open') === '1') {
+        openCard();
+      }
+    })();
+  </script>
+</body>
+</html>
